@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"github.com/go-chi/chi/middleware"
 	"github.com/go-chi/render"
+	"github.com/sachinms27/go-dig-frontend-svc/internal/db"
+	m "github.com/sachinms27/go-dig-frontend-svc/internal/middelware"
+	"github.com/sachinms27/go-dig-frontend-svc/pkg/types"
 	"github.com/sachinms27/go-dig-lookup-svc/pkg/log"
 	pb "github.com/sachinms27/go-dig-lookup-svc/pkg/types"
-	"github.com/sachinms27/go-dig/frontend-svc/internal/db"
-	m "github.com/sachinms27/go-dig/frontend-svc/internal/middelware"
-	"github.com/sachinms27/go-dig/frontend-svc/pkg/types"
 	"net/http"
 )
 
@@ -18,11 +18,12 @@ const pageSize = 10
 // @Summary Get all DNS queries ordered by timestamp
 // @Description Retrieves the DNS query history of all users
 // @Description Results are paginated with 10 queries per page
-// @Description Queries currently are not mapped to a user session
-// @Tags types.DnsQuery
+// @Description Response will include the field next_query_time_stamp which is a unix time stamp of the next query in the database
+// @Description To get logs beginning from a given time stamp include the since=<unix_time_stamp> URL query parameter
+// @Tags go-dig v1
 // @Produce json
-// @Param Optional URL query parameter `since=<unix_time_nano_seconds>` to retrieve the last 10 queries since a given time
-// @Router /api/v1/dig/history?since=<unix_time_nano_seconds> [get]
+// @Param since query string false "get query history since a given unix time"
+// @Router /api/v1/dig/history [get]
 // @Success 200 {list of objects} types.DnsQueryHistory
 // @Failure 400 {object} types.ErrResponse
 // @Failure 503 {object} types.ErrResponse
@@ -43,9 +44,8 @@ func GetHistory(w http.ResponseWriter, r *http.Request) {
 // QueryDNS performs a DNS lookup for a given domain and record type
 // @Summary Get DNS answer for a given Domain and Query type
 // @Description Frontend-Service performs a DNS lookup over gRPC via the Lookup-Service
-// @Description Lookup-Service implements a non-authoritative recursive DNS resolver with Cache
-// @Description this API is currently not authenticated
-// @Tags types.DnsQuery
+// @Description Lookup-Service implements a recursive DNS resolver with Cache
+// @Tags go-dig v1
 // @Produce json
 // @Router /api/v1/dig [post]
 // @Success 200 {object} pb.DnsResponse

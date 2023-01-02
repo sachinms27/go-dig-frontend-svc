@@ -2,15 +2,15 @@ package main
 
 import (
 	"context"
+	"github.com/sachinms27/go-dig-frontend-svc/internal/api"
+	"github.com/sachinms27/go-dig-frontend-svc/internal/db"
 	"github.com/sachinms27/go-dig-lookup-svc/pkg/config"
 	"github.com/sachinms27/go-dig-lookup-svc/pkg/log"
-	"github.com/sachinms27/go-dig/frontend-svc/internal/api"
-	"github.com/sachinms27/go-dig/frontend-svc/internal/db"
 	"os"
 	"os/signal"
 	"syscall"
 
-	"github.com/sachinms27/go-dig/frontend-svc/docs"
+	"github.com/sachinms27/go-dig-frontend-svc/docs"
 )
 
 const (
@@ -51,7 +51,6 @@ func main() {
 	}
 
 	//initialize http server
-	logger.Info("starting http server...")
 	s, err := api.NewServer(cfg)
 	if err != nil {
 		logger.Error("failed to initialize http server", log.Error(err))

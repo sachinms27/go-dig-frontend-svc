@@ -6,7 +6,8 @@
     "postgres.host": "localhost",
     "postgres.dbname": "postgres",
     "postgres.port": "5432",
-    "postgres.ssl.mode": "disable"
+    "postgres.ssl.mode": "disable",
+    "sys.logging.mode": "dev"
   },
   "secrets": {
     "postgres.user": "",

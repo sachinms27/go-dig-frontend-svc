@@ -5,10 +5,10 @@ import (
 	"errors"
 	"github.com/go-chi/chi/middleware"
 	"github.com/go-chi/render"
+	"github.com/sachinms27/go-dig-frontend-svc/internal/db"
+	"github.com/sachinms27/go-dig-frontend-svc/pkg/types"
 	"github.com/sachinms27/go-dig-lookup-svc/pkg/log"
 	pb "github.com/sachinms27/go-dig-lookup-svc/pkg/types"
-	"github.com/sachinms27/go-dig/frontend-svc/internal/db"
-	"github.com/sachinms27/go-dig/frontend-svc/pkg/types"
 	"google.golang.org/grpc"
 	"net/http"
 )

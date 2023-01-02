@@ -8,11 +8,11 @@ import (
 	"github.com/go-chi/chi/middleware"
 	"github.com/go-chi/cors"
 	"github.com/go-chi/render"
+	v1 "github.com/sachinms27/go-dig-frontend-svc/internal/api/v1"
+	"github.com/sachinms27/go-dig-frontend-svc/internal/db"
+	m "github.com/sachinms27/go-dig-frontend-svc/internal/middelware"
 	"github.com/sachinms27/go-dig-lookup-svc/pkg/config"
 	"github.com/sachinms27/go-dig-lookup-svc/pkg/log"
-	v1 "github.com/sachinms27/go-dig/frontend-svc/internal/api/v1"
-	"github.com/sachinms27/go-dig/frontend-svc/internal/db"
-	m "github.com/sachinms27/go-dig/frontend-svc/internal/middelware"
 	httpSwagger "github.com/swaggo/http-swagger"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -41,7 +41,7 @@ type httpServer struct {
 }
 
 func NewServer(cfg config.Configuration) (Server, error) {
-	port := config.GetSettingAsInt(cfg, SettingAppHttpPort, 80)
+	port := config.GetSettingAsInt(cfg, SettingAppHttpPort, 8080)
 
 	lookupSvcfqdn, ok := cfg.Setting(LookupSvcFqdn, "localhost")
 	if !ok {
@@ -58,13 +58,13 @@ func NewServer(cfg config.Configuration) (Server, error) {
 }
 
 // addRoutes configures a chi router and sets up the routes
-// @title Remote Logger API
-// @description Components can use this API to write logs into a mongo DB
-// @description It also does this.
+// @title go-dig
+// @description A recursive DNS resolver over HTTP
+// @description .
 // @contact.name Sachin Mandya Shankar
 // @contact.email sachincountache@gmail.com
-// @host localhost:8080
-// @BasePath /v1/log
+// @host localhost:80
+// @BasePath /api/v1/dig
 func (s *httpServer) addRoutes(ctx context.Context) {
 	logger := log.FromContext(ctx)
 	r := chi.NewRouter()

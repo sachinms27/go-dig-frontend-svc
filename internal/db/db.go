@@ -5,11 +5,10 @@ package db
 import (
 	"errors"
 	"fmt"
+	"github.com/sachinms27/go-dig-frontend-svc/pkg/types"
 	"github.com/sachinms27/go-dig-lookup-svc/pkg/config"
 	pb "github.com/sachinms27/go-dig-lookup-svc/pkg/types"
-	"github.com/sachinms27/go-dig/frontend-svc/pkg/types"
 	"gorm.io/driver/postgres"
-	_ "gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"
@@ -123,16 +122,16 @@ func constructPostgresDSN(cfg config.Configuration) (string, error) {
 	if !ok {
 		return "", errors.New("postgres password cannot be empty")
 	}
-	host, ok := cfg.Setting(PostgresHost, "")
+	host, ok := cfg.Setting(PostgresHost, "postgres")
 	if !ok {
-		return "", errors.New("postgres password cannot be empty")
+		return "", errors.New("postgres host cannot be empty")
 	}
-	dbName, ok := cfg.Setting(PostgresDbName, "")
+	dbName, ok := cfg.Setting(PostgresDbName, "postgres")
 	if !ok {
 		return "", errors.New("postgres dbname cannot be empty")
 	}
 	port := config.GetSettingAsInt(cfg, PostgresPort, 5452)
 	sslMode, _ := cfg.Setting(PostgresSSLMode, "disable")
 
-	return fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%d sslmode=%s", host, user, pwd, dbName, port, sslMode), nil
+	return fmt.Sprintf("postgres://%s:%s@%s:%d/%s?sslmode=%s", user, pwd, host, port, dbName, sslMode), nil
 }

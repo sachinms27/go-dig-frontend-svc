@@ -1,32 +1,5 @@
-basePath: /
+basePath: /api/v1/dig
 definitions:
-  Article:
-    properties:
-      id:
-        description: The unique id of this item
-        example: 1
-        type: integer
-      name:
-        description: The name of this item
-        example: Skittles
-        type: string
-      price:
-        description: The price of this item
-        example: 1.99
-        type: number
-    type: object
-  ArticleList:
-    properties:
-      items:
-        description: A list of articles
-        items:
-          $ref: '#/definitions/Article'
-        type: array
-      next_page_id:
-        description: The id to query the next page
-        example: 10
-        type: integer
-    type: object
   ErrorResponse:
     properties:
       code:
@@ -42,171 +15,104 @@ definitions:
         example: Resource not found.
         type: string
     type: object
-  Order:
+  github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsAnswer:
     properties:
-      id:
-        description: The unique id of this order
-        example: 1
+      data:
+        $ref: '#/definitions/google_golang_org_protobuf_types_known_structpb.Struct'
+      ttl:
         type: integer
-      lastUpdated:
-        description: DateTime is the date and time of this order
-        example: 0001-01-01 00:00:00+00
+      type:
         type: string
     type: object
-  OrderList:
+  github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsQuestion:
     properties:
-      items:
-        description: A list of orders
-        items:
-          $ref: '#/definitions/Order'
-        type: array
-      next_page_id:
-        description: The id to query the next page
-        example: 10
-        type: integer
+      Class:
+        type: string
+      Name:
+        type: string
+      Type:
+        type: string
     type: object
-host: example.com
+  github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsResponse:
+    properties:
+      answers:
+        items:
+          $ref: '#/definitions/github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsAnswer'
+        type: array
+      flags:
+        type: string
+      id:
+        type: integer
+      is_update:
+        type: string
+      opcode:
+        type: string
+      questions:
+        items:
+          $ref: '#/definitions/github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsQuestion'
+        type: array
+      raw_response:
+        type: string
+      rcode:
+        type: string
+    type: object
+  google_golang_org_protobuf_types_known_structpb.Struct:
+    properties:
+      fields:
+        additionalProperties:
+          $ref: '#/definitions/google_golang_org_protobuf_types_known_structpb.Value'
+        description: Unordered map of dynamically typed values.
+        type: object
+    type: object
+  google_golang_org_protobuf_types_known_structpb.Value:
+    properties:
+      kind:
+        description: "The kind of value.\n\nTypes that are assignable to Kind:\n\t*Value_NullValue\n\t*Value_NumberValue\n\t*Value_StringValue\n\t*Value_BoolValue\n\t*Value_StructValue\n\t*Value_ListValue"
+    type: object
+host: localhost:80
 info:
   contact:
-    email: jonny.langefeld@gmail.com
-    name: Jonny Langefeld
+    email: sachincountache@gmail.com
+    name: Sachin Mandya Shankar
   description: |-
-    This API is a sample frontend-svc.
-    It also does this.
-  license: {}
-  title: My API
+    A recursive DNS resolver over HTTP
+    .
+  title: go-dig
 paths:
-  /articles:
-    get:
-      description: Get all articles stored in the cache
-      parameters:
-      - description: id of the page to be retrieved
-        in: query
-        name: page_id
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/ArticleList'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-      summary: List all articles
-      tags:
-      - Articles
-    put:
+  /api/v1/dig:
+    post:
       description: |-
-        PutArticle writes an article to the database
-        To write a new article, leave the id empty. To update an existing one, use the id of the article to be updated
+        Frontend-Service performs a DNS lookup over gRPC via the Lookup-Service
+        Lookup-Service implements a recursive DNS resolver with Cache
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/Article'
+            $ref: '#/definitions/github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsResponse'
         "400":
           description: Bad Request
           schema:
             $ref: '#/definitions/ErrorResponse'
-        "404":
-          description: Not Found
+        "503":
+          description: Service Unavailable
           schema:
             $ref: '#/definitions/ErrorResponse'
-      summary: Add an article to the cache
+      summary: Get DNS answer for a given Domain and Query type
       tags:
-      - Articles
-  /articles/{id}:
+      - go-dig v1
+  /api/v1/dig/history:
     get:
-      description: GetArticle returns a single article by id
-      parameters:
-      - description: article id
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/Article'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-      summary: Get article by id
-      tags:
-      - Articles
-  /orders:
-    get:
-      description: Get all orders stored in the cache
-      parameters:
-      - description: id of the page to be retrieved
-        in: query
-        name: page_id
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/OrderList'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-      summary: List all orders
-      tags:
-      - Orders
-    put:
       description: |-
-        PutOrder writes an order to the database
-        To write a new order, leave the id empty. To update an existing one, use the id of the order to be updated
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/Order'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/ErrorResponse'
-      summary: Add an order to the cache
-      tags:
-      - Orders
-  /orders/{id}:
-    get:
-      description: GetOrder returns a single order by id
+        Retrieves the DNS query history of all users
+        Results are paginated with 10 queries per page
+        Response will include the field next_query_time_stamp which is a unix time stamp of the next query in the database
+        To get logs beginning from a given time stamp include the since=<unix_time_stamp> URL query parameter
       parameters:
-      - description: order id
-        in: path
-        name: id
-        required: true
+      - description: get query history since a given unix time
+        in: query
+        name: since
         type: string
       produces:
       - application/json
@@ -214,16 +120,16 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/Order'
+            type: list
         "400":
           description: Bad Request
           schema:
             $ref: '#/definitions/ErrorResponse'
-        "404":
-          description: Not Found
+        "503":
+          description: Service Unavailable
           schema:
             $ref: '#/definitions/ErrorResponse'
-      summary: Get order by id
+      summary: Get all DNS queries ordered by timestamp
       tags:
-      - Orders
+      - go-dig v1
 swagger: "2.0"

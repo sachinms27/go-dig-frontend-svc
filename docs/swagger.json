@@ -1,32 +1,63 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "This API is a sample frontend-svc.\nIt also does this.",
-        "title": "My API",
+        "description": "A recursive DNS resolver over HTTP\n.",
+        "title": "go-dig",
         "contact": {
-            "name": "Jonny Langefeld",
-            "email": "jonny.langefeld@gmail.com"
-        },
-        "license": {}
+            "name": "Sachin Mandya Shankar",
+            "email": "sachincountache@gmail.com"
+        }
     },
-    "host": "example.com",
-    "basePath": "/",
+    "host": "localhost:80",
+    "basePath": "/api/v1/dig",
     "paths": {
-        "/articles": {
-            "get": {
-                "description": "Get all articles stored in the database",
+        "/api/v1/dig": {
+            "post": {
+                "description": "Frontend-Service performs a DNS lookup over gRPC via the Lookup-Service\nLookup-Service implements a recursive DNS resolver with Cache",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "Articles"
+                    "go-dig v1"
                 ],
-                "summary": "List all articles",
+                "summary": "Get DNS answer for a given Domain and Query type",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    },
+                    "503": {
+                        "description": "Service Unavailable",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/dig/history": {
+            "get": {
+                "description": "Retrieves the DNS query history of all users\nResults are paginated with 10 queries per page\nResponse will include the field next_query_time_stamp which is a unix time stamp of the next query in the database\nTo get logs beginning from a given time stamp include the since=\u003cunix_time_stamp\u003e URL query parameter",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "go-dig v1"
+                ],
+                "summary": "Get all DNS queries ordered by timestamp",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "id of the page to be retrieved",
-                        "name": "page_id",
+                        "description": "get query history since a given unix time",
+                        "name": "since",
                         "in": "query"
                     }
                 ],
@@ -34,7 +65,7 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/ArticleList"
+                            "type": "list"
                         }
                     },
                     "400": {
@@ -43,190 +74,8 @@
                             "$ref": "#/definitions/ErrorResponse"
                         }
                     },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    }
-                }
-            },
-            "put": {
-                "description": "PutArticle writes an article to the database\nTo write a new article, leave the id empty. To update an existing one, use the id of the article to be updated",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Articles"
-                ],
-                "summary": "Add an article to the database",
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/Article"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/articles/{id}": {
-            "get": {
-                "description": "GetArticle returns a single article by id",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Articles"
-                ],
-                "summary": "Get article by id",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "article id",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/Article"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/orders": {
-            "get": {
-                "description": "Get all orders stored in the database",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Orders"
-                ],
-                "summary": "List all orders",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "id of the page to be retrieved",
-                        "name": "page_id",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/OrderList"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    }
-                }
-            },
-            "put": {
-                "description": "PutOrder writes an order to the database\nTo write a new order, leave the id empty. To update an existing one, use the id of the order to be updated",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Orders"
-                ],
-                "summary": "Add an order to the database",
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/Order"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/orders/{id}": {
-            "get": {
-                "description": "GetOrder returns a single order by id",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Orders"
-                ],
-                "summary": "Get order by id",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "order id",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/Order"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/ErrorResponse"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
+                    "503": {
+                        "description": "Service Unavailable",
                         "schema": {
                             "$ref": "#/definitions/ErrorResponse"
                         }
@@ -236,43 +85,6 @@
         }
     },
     "definitions": {
-        "Article": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "description": "The unique id of this item",
-                    "type": "integer",
-                    "example": 1
-                },
-                "name": {
-                    "description": "The name of this item",
-                    "type": "string",
-                    "example": "Skittles"
-                },
-                "price": {
-                    "description": "The price of this item",
-                    "type": "number",
-                    "example": 1.99
-                }
-            }
-        },
-        "ArticleList": {
-            "type": "object",
-            "properties": {
-                "items": {
-                    "description": "A list of articles",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/Article"
-                    }
-                },
-                "next_page_id": {
-                    "description": "The id to query the next page",
-                    "type": "integer",
-                    "example": 10
-                }
-            }
-        },
         "ErrorResponse": {
             "type": "object",
             "properties": {
@@ -284,7 +96,7 @@
                 "error": {
                     "description": "application-level error message, for debugging",
                     "type": "string",
-                    "example": "The requested resource was not found on the server"
+                    "example": "The requested resource was not found on the app"
                 },
                 "status": {
                     "description": "user-level status message",
@@ -293,35 +105,86 @@
                 }
             }
         },
-        "Order": {
+        "github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsAnswer": {
             "type": "object",
             "properties": {
-                "id": {
-                    "description": "The unique id of this order",
-                    "type": "integer",
-                    "example": 1
+                "data": {
+                    "$ref": "#/definitions/google_golang_org_protobuf_types_known_structpb.Struct"
                 },
-                "lastUpdated": {
-                    "description": "DateTime is the date and time of this order",
-                    "type": "string",
-                    "example": "0001-01-01 00:00:00+00"
+                "ttl": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
-        "OrderList": {
+        "github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsQuestion": {
             "type": "object",
             "properties": {
-                "items": {
-                    "description": "A list of orders",
+                "Class": {
+                    "type": "string"
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "Type": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsResponse": {
+            "type": "object",
+            "properties": {
+                "answers": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/Order"
+                        "$ref": "#/definitions/github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsAnswer"
                     }
                 },
-                "next_page_id": {
-                    "description": "The id to query the next page",
-                    "type": "integer",
-                    "example": 10
+                "flags": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "is_update": {
+                    "type": "string"
+                },
+                "opcode": {
+                    "type": "string"
+                },
+                "questions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_sachinms27_go-dig-lookup-svc_pkg_types.DnsQuestion"
+                    }
+                },
+                "raw_response": {
+                    "type": "string"
+                },
+                "rcode": {
+                    "type": "string"
+                }
+            }
+        },
+        "google_golang_org_protobuf_types_known_structpb.Struct": {
+            "type": "object",
+            "properties": {
+                "fields": {
+                    "description": "Unordered map of dynamically typed values.",
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/definitions/google_golang_org_protobuf_types_known_structpb.Value"
+                    }
+                }
+            }
+        },
+        "google_golang_org_protobuf_types_known_structpb.Value": {
+            "type": "object",
+            "properties": {
+                "kind": {
+                    "description": "The kind of value.\n\nTypes that are assignable to Kind:\n\t*Value_NullValue\n\t*Value_NumberValue\n\t*Value_StringValue\n\t*Value_BoolValue\n\t*Value_StructValue\n\t*Value_ListValue"
                 }
             }
         }
