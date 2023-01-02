@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "app.http.port": "8080",
+    "lookup.svc.fqdn": "localhost",
+    "lookup.svc.port": "5001",
+    "postgres.host": "localhost",
+    "postgres.dbname": "postgres",
+    "postgres.port": "5432",
+    "postgres.ssl.mode": "disable"
+  },
+  "secrets": {
+    "postgres.user": "",
+    "postgres.password": ""
+  }
+}
