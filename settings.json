@@ -10,7 +10,7 @@
     "sys.logging.mode": "dev"
   },
   "secrets": {
-    "postgres.user": "",
-    "postgres.password": ""
+    "postgres.user": "user",
+    "postgres.password": "password"
   }
 }

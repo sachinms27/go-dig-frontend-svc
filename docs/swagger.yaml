@@ -101,7 +101,7 @@ paths:
             $ref: '#/definitions/ErrorResponse'
       summary: Get DNS answer for a given Domain and Query type
       tags:
-      - go-dig v1
+      - v1
   /api/v1/dig/history:
     get:
       description: |-
@@ -131,5 +131,5 @@ paths:
             $ref: '#/definitions/ErrorResponse'
       summary: Get all DNS queries ordered by timestamp
       tags:
-      - go-dig v1
+      - v1
 swagger: "2.0"

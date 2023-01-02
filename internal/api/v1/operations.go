@@ -20,7 +20,7 @@ const pageSize = 10
 // @Description Results are paginated with 10 queries per page
 // @Description Response will include the field next_query_time_stamp which is a unix time stamp of the next query in the database
 // @Description To get logs beginning from a given time stamp include the since=<unix_time_stamp> URL query parameter
-// @Tags go-dig v1
+// @Tags v1
 // @Produce json
 // @Param since query string false "get query history since a given unix time"
 // @Router /api/v1/dig/history [get]
@@ -45,7 +45,7 @@ func GetHistory(w http.ResponseWriter, r *http.Request) {
 // @Summary Get DNS answer for a given Domain and Query type
 // @Description Frontend-Service performs a DNS lookup over gRPC via the Lookup-Service
 // @Description Lookup-Service implements a recursive DNS resolver with Cache
-// @Tags go-dig v1
+// @Tags v1
 // @Produce json
 // @Router /api/v1/dig [post]
 // @Success 200 {object} pb.DnsResponse

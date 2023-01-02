@@ -26,7 +26,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "go-dig v1"
+                    "v1"
                 ],
                 "summary": "Get DNS answer for a given Domain and Query type",
                 "responses": {
@@ -58,7 +58,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "go-dig v1"
+                    "v1"
                 ],
                 "summary": "Get all DNS queries ordered by timestamp",
                 "parameters": [
